@@ -73,7 +73,7 @@ Le laboratoire s'articule autour de deux scénarios complémentaires.
 
 | Configuration IPv4 — PC0 (`192.168.1.10`) | Configuration IPv4 — PC1 (`192.168.1.20`) |
 | :---: | :---: |
-| ![Configuration IPv4 PC0](captures/topologie1_pc0(switch-pc).jpeg) | ![Configuration IPv4 PC1](captures/topologie1_pc1(switch-pc).jpeg) |
+| ![Configuration IPv4 PC0](images/topologie1_pc0(switch-pc).jpeg) | ![Configuration IPv4 PC1](images/topologie1_pc1(switch-pc).jpeg) |
 
 ---
 
@@ -82,7 +82,7 @@ Le laboratoire s'articule autour de deux scénarios complémentaires.
 * **Réseau Gauche (LAN 1) :** `192.168.11.0 /24`
 * **Réseau Droit (LAN 2) :** `192.168.12.0 /24`
 
-![Topologie Multi-Réseaux](captures/Topologie_activation_interfaces.jpeg)
+![Topologie Multi-Réseaux](images/Topologie_activation_interfaces.jpeg)
 
 | Équipement | Interface | Adresse IPv4 | Masque | Adresse MAC | Rôle / Connexion |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -95,7 +95,7 @@ Le laboratoire s'articule autour de deux scénarios complémentaires.
 
 #### Exemple de Configuration IPv4 (`PC2`)
 
-![Configuration IPv4 PC2](captures/topologie2_pc2(switch-pc).jpeg)
+![Configuration IPv4 PC2](images/topologie2_pc2(switch-pc).jpeg)
 
 ---
 
@@ -105,7 +105,7 @@ Le laboratoire s'articule autour de deux scénarios complémentaires.
 
 Lors de l'activation des ports (`%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to up`), `Switch0` écoute le trafic entrant et construit dynamiquement sa table de commutation. La commande `show mac address-table` révèle les associations suivantes :
 
-![Table MAC Switch0](captures/Table_MAC@.jpeg)
+![Table MAC Switch0](images/Table_MAC@.jpeg)
 
 ```text
 Switch#show mac address-table
@@ -127,7 +127,7 @@ Vlan    Mac Address       Type        Ports
 
 Lorsqu'un `ping` est initié de **PC0** vers **PC1**, l'inspection PDU sur `Switch0` illustre le périmètre strict d'un équipement de niveau 2 :
 
-![Inspection PDU Switch0](captures/OSI-etapes.jpeg)
+![Inspection PDU Switch0](images/OSI-etapes.jpeg)
 
 * **In Layers (Entrée) :**
   * **Layer 1 (`Port FastEthernet0/1`) :** Réception des signaux physiques sur le câble et reconstitution des bits de la trame.
@@ -143,7 +143,7 @@ Lorsqu'un `ping` est initié de **PC0** vers **PC1**, l'inspection PDU sur `Swit
 
 À l'arrivée sur **PC1**, l'équipement est le destinataire final. Il remonte donc jusqu'à la **Couche 3 (Réseau)** :
 
-![Inspection PDU PC1](captures/OSI-etapes-2.jpeg)
+![Inspection PDU PC1](images/OSI-etapes-2.jpeg)
 
 1. **Phase de Réception (`In Layers`) :**
    * **Layer 1 (`FastEthernet0`) :** Réception physique de la trame.
@@ -164,13 +164,13 @@ Lorsqu'un `ping` est initié de **PC0** vers **PC1**, l'inspection PDU sur `Swit
 
 Dans la seconde topologie, **PC2** (`192.168.11.10`) communique avec **PC4** (`192.168.12.10`) en mode Simulation. Comme les masques sont en `/24`, PC2 détecte que PC4 appartient à un réseau distant et sollicite sa passerelle par défaut (`192.168.11.1`).
 
-![Simulation Inter-Réseaux](captures/OSI_couches_internet.jpeg)
+![Simulation Inter-Réseaux](images/OSI_couches_internet.jpeg)
 
 ### 2.1 Analyse de la Table de Routage (`Router0`)
 
 Sur `Router0`, la sauvegarde de la configuration (`do wr`) et l'exécution de `show ip route` confirment que les deux sous-réseaux sont directement connectés :
 
-![Table de Routage Router0](captures/route_defaut.jpeg)
+![Table de Routage Router0](images/route_defaut.jpeg)
 
 ```text
 Router#show ip route
@@ -193,7 +193,7 @@ L        192.168.12.1/32 is directly connected, GigabitEthernet0/0/1
 
 Pour acheminer les paquets IP vers les trames Ethernet appropriées, `Router0` maintient une table de correspondance **IPv4** $\leftrightarrow$ **Adresse MAC** consultable via `show arp` :
 
-![Table ARP Router0](captures/table_arp.jpeg)
+![Table ARP Router0](images/table_arp.jpeg)
 
 ```text
 Router#show arp
